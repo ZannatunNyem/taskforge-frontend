@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import useAuth from "@/src/hooks/useAuth";
@@ -29,11 +29,9 @@ function Brand() {
   );
 }
 
-export default function DashboardLayout({
+function DashboardLayoutContent({
   children,
-}: Readonly<{
-  children: ReactNode;
-}>) {
+}: Readonly<{ children: ReactNode }>) {
   const { user, loading, error, logout } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
@@ -157,10 +155,8 @@ export default function DashboardLayout({
           <Link href="/dashboard" className="px-2">
             <Brand />
           </Link>
-
           <NavigationLinks />
         </div>
-
         <UserProfile />
       </aside>
 
@@ -242,5 +238,24 @@ export default function DashboardLayout({
         <main className="w-full flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
     </div>
+  );
+}
+
+export default function DashboardLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-[#FFFDF7]">
+          <span className="loading loading-spinner loading-lg text-[#FF702E]" />
+          <span className="ml-3 text-sm font-medium text-[#713B27]">
+            Loading Taskforge...
+          </span>
+        </main>
+      }
+    >
+      <DashboardLayoutContent>{children}</DashboardLayoutContent>
+    </Suspense>
   );
 }
