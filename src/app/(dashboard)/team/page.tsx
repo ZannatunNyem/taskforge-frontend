@@ -155,7 +155,7 @@ export default function TeamPage() {
         <StatCard
           label="Active members"
           value={activeCount}
-          icon="verified_user"
+          icon="user"
           background="bg-[#E9F6D7]"
           iconColor="text-[#47681E]"
         />
@@ -163,7 +163,7 @@ export default function TeamPage() {
         <StatCard
           label="Administrators"
           value={adminCount}
-          icon="shield_person"
+          icon="person"
           background="bg-[#FFF1C2]"
           iconColor="text-[#917400]"
         />
