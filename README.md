@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Taskforge
+
+A task management application built with Next.js, NestJS, Prisma, and PostgreSQL.
+
+Taskforge helps teams organize projects, manage tasks and subtasks, collaborate through comments, and keep track of meetings and announcements.
+
+## Features
+
+- User authentication and demo access
+- Project management
+- Task and subtask management
+- Task categories, priorities, and statuses
+- Comments and file attachments
+- Announcements and notifications
+- Meeting scheduling
+- Activity logs
+- Admin and employee views
+
+## Tech Stack
+
+**Frontend**
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- DaisyUI
+
+**Backend**
+
+- NestJS
+- Prisma ORM
+- PostgreSQL
+- Swagger API documentation
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone YOUR_FRONTEND_REPOSITORY_URL
+cd taskforge-frontend
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Configure environment variables
 
-## Learn More
+Create a `.env.local` file in the project root:
 
-To learn more about Next.js, take a look at the following resources:
+```env
+NEXT_PUBLIC_API_URL=https://taskforge-backend-ewsdh56on-zannatun-nyems-projects.vercel.app
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4. Start the development server
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm dev --port 5000
+```
 
-## Deploy on Vercel
+Open:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+http://localhost:5000
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## API Documentation
+
+The backend API is documented using Swagger.
+
+[View Taskforge API Documentation](https://taskforge-backend-ewsdh56on-zannatun-nyems-projects.vercel.app/api/docs)
+
+## Deployment
+
+The frontend can be deployed using Vercel.
+
+Configure the following environment variable in Vercel:
+
+```env
+NEXT_PUBLIC_API_URL=https://taskforge-backend-ewsdh56on-zannatun-nyems-projects.vercel.app
+```
+
+## License
+
+This project is developed as a portfolio project.
